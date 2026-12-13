@@ -90,7 +90,7 @@
 
 /* ---------- پایه ---------- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { font-size: 15.5px; -webkit-text-size-adjust: 100%; }
+html { font-size: 16.75px; -webkit-text-size-adjust: 100%; }
 body {
   font-family: Vazirmatn, Vazir, "Segoe UI", Tahoma, sans-serif;
   background:
@@ -408,7 +408,7 @@ tbody tr:hover td { background: color-mix(in srgb, var(--primary) 5%, transparen
   .overlay.show { display: block; position: fixed; inset: 0; background: rgba(4, 24, 36, .45); z-index: 20; backdrop-filter: blur(2px); }
   .panel-row { grid-template-columns: 1fr; }
   .clock { display: none; }
-  html { font-size: 14.5px; }
+  html { font-size: 15.75px; }
   .view h2 { font-size: 1.3rem; }
   .stat .stat-value { font-size: 1.7rem; }
 }
