@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="azure">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e7490">
+<meta name="description" content="استخریار – سامانه مدیریت استخر و مجموعه‌های آبی">
+<title>استخریار | سامانه مدیریت استخر</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="منو">☰</button>
+  <div class="brand">
+    <span class="brand-logo">🏊</span>
+    <div>
+      <div class="brand-name" id="brandName">استخریار</div>
+      <div class="brand-sub">سامانه مدیریت استخر و مجموعه‌های آبی</div>
+    </div>
+  </div>
+  <div class="topbar-left">
+    <div class="clock" id="clock"></div>
+    <button id="themeBtn" class="icon-btn" title="تغییر تم">🎨</button>
+  </div>
+</header>
+
+<nav class="sidebar" id="sidebar">
+  <ul id="navList">
+    <li><button data-view="dashboard" class="nav-item active">📊 داشبورد</button></li>
+    <li><button data-view="admission" class="nav-item">🎫 پذیرش</button></li>
+    <li><button data-view="cards" class="nav-item">💳 کارت اشتراک</button></li>
+    <li><button data-view="sessions" class="nav-item">⏰ سانس‌ها</button></li>
+    <li><button data-view="lockers" class="nav-item">🔐 کمد</button></li>
+    <li><button data-view="wallet" class="nav-item">💰 کیف پول</button></li>
+    <li><button data-view="services" class="nav-item">🍽 واحدهای خدماتی</button></li>
+    <li><button data-view="staff" class="nav-item">👥 پرسنل و ناجی‌ها</button></li>
+    <li><button data-view="reports" class="nav-item">📈 گزارش‌ها</button></li>
+    <li><button data-view="settings" class="nav-item">⚙ تنظیمات</button></li>
+  </ul>
+  <div class="sidebar-foot">نسخه ۱.۰ — دموی داخلی</div>
+</nav>
+<div class="overlay" id="overlay"></div>
+
+<main class="main" id="main">
+  <!-- داشبورد -->
+  <section class="view" id="view-dashboard">
+    <h2>داشبورد</h2>
+    <div class="cards-grid" id="statCards"></div>
+    <div class="panel-row">
+      <div class="panel">
+        <h3>پذیرش ۷ روز اخیر</h3>
+        <div class="chart" id="chart7"></div>
+      </div>
+      <div class="panel">
+        <h3>آخرین پذیرش‌ها</h3>
+        <div class="table-wrap" id="recentAdmissions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- پذیرش -->
+  <section class="view hidden" id="view-admission">
+    <h2>پذیرش مشتری</h2>
+    <div class="panel">
+      <div class="form-grid">
+        <label>سانس
+          <select id="admSession"></select>
+        </label>
+        <label>نوع مشتری
+          <select id="admKind">
+            <option value="card">دارای کارت اشتراک</option>
+            <option value="free">مشتری آزاد</option>
+          </select>
+        </label>
+        <label id="admCardWrap">کارت اشتراک
+          <select id="admCard"></select>
+        </label>
+        <label>بزرگسال
+          <input type="number" id="admAdult" min="0" value="1">
+        </label>
+        <label>کودک
+          <input type="number" id="admChild" min="0" value="0">
+        </label>
+        <label>کمد
+          <select id="admLocker"><option value="auto">تخصیص خودکار</option></select>
+        </label>
+      </div>
+      <div class="fee-line" id="admFee"></div>
+      <button class="btn primary" id="admSubmit">ثبت پذیرش</button>
+      <div class="msg" id="admMsg"></div>
+    </div>
+    <div class="panel">
+      <h3>پذیرش‌های امروز</h3>
+      <div class="table-wrap" id="todayAdmissions"></div>
+    </div>
+  </section>
+
+  <!-- کارت اشتراک -->
+  <section class="view hidden" id="view-cards">
+    <h2>کارت‌های اشتراک</h2>
+    <button class="btn primary" id="cardNew">+ صدور کارت جدید</button>
+    <div class="table-wrap panel" id="cardsTable"></div>
+  </section>
+
+  <!-- سانس‌ها -->
+  <section class="view hidden" id="view-sessions">
+    <h2>مدیریت سانس‌ها</h2>
+    <button class="btn primary" id="sessNew">+ تعریف سانس</button>
+    <div class="table-wrap panel" id="sessionsTable"></div>
+  </section>
+
+  <!-- کمد -->
+  <section class="view hidden" id="view-lockers">
+    <h2>کمدها</h2>
+    <button class="btn primary" id="lockerAdd">+ افزودن کمد</button>
+    <div class="locker-grid" id="lockerGrid"></div>
+  </section>
+
+  <!-- کیف پول -->
+  <section class="view hidden" id="view-wallet">
+    <h2>کیف پول الکترونیک</h2>
+    <div class="panel">
+      <div class="form-grid">
+        <label>کارت
+          <select id="walCard"></select>
+        </label>
+        <label>مبلغ (تومان)
+          <input type="number" id="walAmount" min="0" step="1000" value="50000">
+        </label>
+        <label>عملیات
+          <select id="walOp">
+            <option value="charge">شارژ</option>
+            <option value="refund">عودت</option>
+          </select>
+        </label>
+      </div>
+      <button class="btn primary" id="walSubmit">انجام عملیات</button>
+      <div class="msg" id="walMsg"></div>
+    </div>
+    <div class="panel">
+      <h3>تراکنش‌های اخیر</h3>
+      <div class="table-wrap" id="walletTx"></div>
+    </div>
+  </section>
+
+  <!-- واحدهای خدماتی -->
+  <section class="view hidden" id="view-services">
+    <h2>واحدهای خدماتی (بوفه، ماساژ، ...)</h2>
+    <button class="btn primary" id="svcNew">+ افزودن قلم</button>
+    <div class="panel" id="svcGrid"></div>
+  </section>
+
+  <!-- پرسنل -->
+  <section class="view hidden" id="view-staff">
+    <h2>پرسنل و ناجی‌ها</h2>
+    <button class="btn primary" id="staffNew">+ افزودن پرسنل</button>
+    <div class="table-wrap panel" id="staffTable"></div>
+  </section>
+
+  <!-- گزارش‌ها -->
+  <section class="view hidden" id="view-reports">
+    <h2>گزارش‌ها</h2>
+    <div class="panel-row">
+      <div class="panel">
+        <h3>درآمد به تفکیک سانس (امروز)</h3>
+        <div class="table-wrap" id="repSessionIncome"></div>
+      </div>
+      <div class="panel">
+        <h3>درآمد واحدهای خدماتی (امروز)</h3>
+        <div class="table-wrap" id="repServiceIncome"></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>ردپای تراکنش‌ها</h3>
+      <div class="table-wrap" id="repAllTx"></div>
+    </div>
+  </section>
+
+  <!-- تنظیمات -->
+  <section class="view hidden" id="view-settings">
+    <h2>تنظیمات</h2>
+    <div class="panel">
+      <div class="form-grid">
+        <label>نام مجموعه
+          <input type="text" id="setName" value="استخر آبی‌تاب">
+        </label>
+      </div>
+      <h3>تم‌های رنگی</h3>
+      <div class="theme-picker" id="themePicker"></div>
+      <button class="btn" id="setNameBtn">ذخیره نام</button>
+    </div>
+    <div class="panel">
+      <h3>پشتیبان‌گیری و بازیابی</h3>
+      <button class="btn" id="backupBtn">⬇ دریافت نسخه پشتیبان (JSON)</button>
+      <input type="file" id="restoreFile" accept=".json" hidden>
+      <button class="btn" id="restoreBtn">⬆ بازیابی از فایل</button>
+      <button class="btn danger" id="resetBtn">⚠ بازنشانی داده‌های نمونه</button>
+    </div>
+  </section>
+</main>
+
+<div class="modal hidden" id="modal">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "استخریار – سامانه مدیریت استخر",
+  "short_name": "استخریار",
+  "description": "سامانه مدیریت استخر و مجموعه‌های آبی؛ پذیرش، کارت اشتراک، سانس، کمد، کیف پول و گزارش‌ها",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f0f7fa",
+  "theme_color": "#0e7490",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
